@@ -16,11 +16,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and CMake
-        run: sdkmanager "platforms;android-35" "ndk;29.0.14206865" "cmake;3.31.6"
+      - name: Install Android SDK, NDK, and CMake
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "ndk;29.0.14206865" "cmake;3.31.6"
 
       - name: Build Debug APK
         run: |
